@@ -6,7 +6,8 @@ const CopyPlugin = require('copy-webpack-plugin');
 const { InjectManifest } = require('workbox-webpack-plugin');
 
 const currentTask = process.env.npm_lifecycle_event;
-const isProduction = currentTask === 'build';
+const isProduction =
+  currentTask === 'build' || process.env.NODE_ENV === 'production';
 
 const config = {
   context: __dirname,
@@ -47,7 +48,8 @@ const config = {
         use: {
           loader: 'babel-loader',
           options: {
-            cacheDirectory: true
+            cacheDirectory: true,
+            envName: isProduction ? 'production' : 'development'
           }
         }
       },
