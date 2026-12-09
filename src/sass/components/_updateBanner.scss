@@ -1,0 +1,73 @@
+@use '../abstracts' as *;
+
+.update-banner {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.4rem 1.8rem;
+  background-color: $color-blackish;
+  border: 0.1rem solid $color-primary-dark;
+  border-radius: 0.6rem;
+  box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.45);
+  color: $color-white;
+  font-family: $font-secondary;
+  font-size: 1.4rem;
+
+  @include respond-to('xs') {
+    left: 1.6rem;
+    right: 1.6rem;
+    bottom: 1.6rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+  }
+
+  &__message {
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.8rem;
+
+    @include respond-to('xs') {
+      justify-content: flex-end;
+    }
+  }
+
+  &__button {
+    padding: 0.6rem 1.2rem;
+    border: 0.1rem solid $color-gray-dark;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: $color-white;
+    font-family: $font-secondary;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
+    }
+
+    &--primary {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: $color-blackish;
+      font-weight: 600;
+
+      &:hover,
+      &:focus-visible {
+        background-color: $color-primary-dark;
+        border-color: $color-primary-dark;
+        color: $color-white;
+      }
+    }
+  }
+}
