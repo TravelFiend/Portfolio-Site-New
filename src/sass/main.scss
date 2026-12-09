@@ -1,19 +1,20 @@
-@import 'abstracts/animations';
-@import 'abstracts/display';
-@import 'abstracts/mixins';
-@import 'abstracts/variables';
+@use 'abstracts/animations';
+@use 'abstracts/display';
+@use 'abstracts/mixins';
+@use 'abstracts/variables';
 
-@import 'base/base';
+@use 'base/base';
 
-@import 'common/header';
-@import 'common/footer';
+@use 'common/header';
+@use 'common/footer';
 
-@import 'components/composition';
-@import 'components/heroBanner';
-@import 'components/heroImages';
-@import 'components/projectInfoModule';
-@import 'components/socialMenu';
-@import 'components/textBlock';
-@import 'components/workItems';
+@use 'components/composition';
+@use 'components/heroBanner';
+@use 'components/heroImages';
+@use 'components/projectInfoModule';
+@use 'components/socialMenu';
+@use 'components/textBlock';
+@use 'components/updateBanner';
+@use 'components/workItems';
 
-@import 'sections/allSections';
+@use 'sections/allSections';

@@ -1,25 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 
-const useIntersectionObserver = ({ root = null, rootMargin, threshold = 0 }) => {
+const useIntersectionObserver = ({
+  root = null,
+  rootMargin,
+  threshold = 0,
+  triggerOnce = true
+}) => {
   const [entry, setEntry] = useState({});
   const [node, setNode] = useState(null);
-  const observer = useRef(null);
+  const observerRef = useRef(null);
 
   useEffect(() => {
-    if (observer.current){
-      observer.current.disconnect();
+    if (observerRef.current) {
+      observerRef.current.disconnect();
     }
 
-    observer.current = new window.IntersectionObserver(([entry]) => setEntry(entry), { root, rootMargin, threshold });
+    const currentObserver = new window.IntersectionObserver(
+      ([nextEntry]) => {
+        setEntry(nextEntry);
+        if (triggerOnce && nextEntry.isIntersecting) {
+          currentObserver.disconnect();
+        }
+      },
+      { root, rootMargin, threshold }
+    );
 
-    const { current: currentObserver } = observer;
+    observerRef.current = currentObserver;
 
-    if (node){
+    if (node) {
       currentObserver.observe(node);
     }
 
     return () => currentObserver.disconnect();
-  }, [node, root, rootMargin, threshold]);
+  }, [node, root, rootMargin, threshold, triggerOnce]);
 
   return { entry, setNode };
 };

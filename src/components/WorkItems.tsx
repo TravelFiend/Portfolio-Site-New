@@ -1,10 +1,20 @@
 import { useState, Fragment } from 'react';
-import PropTypes from 'prop-types';
 import ProjectInfoModule from './ProjectInfoModule';
 import { GithubButton, InfoButton } from './icons';
 
-const WorkItems = ({ title, workItems }) => {
-  const [selectedItem, setSelectedItem] = useState(null);
+interface WorkItemsProps {
+  title: string;
+  workItems: {
+    linkText: string;
+    image: string;
+    url: string;
+    repoUrl?: string;
+    description: string;
+  }[];
+}
+
+const WorkItems = ({ title, workItems }: WorkItemsProps) => {
+  const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
   return (
     <div className="work-items">
@@ -29,17 +39,23 @@ const WorkItems = ({ title, workItems }) => {
                   </div>
 
                   {repoUrl ? (
-                    <a href={repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`View the source code for ${linkText}`}>
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View the source code for ${linkText}`}
+                    >
                       <GithubButton />
                     </a>
                   ) : null}
                 </div>
 
                 <a href={url} target="_blank" rel="noopener noreferrer">
-                  <picture
-                    key={linkText}
-                  >
-                    <source srcSet={`/assets/${image}.webp`} type="image/webp" />
+                  <picture key={linkText}>
+                    <source
+                      srcSet={`/assets/${image}.webp`}
+                      type="image/webp"
+                    />
                     <source srcSet={`/assets/${image}.jpg`} type="image/jpeg" />
                     <img
                       src={`/assets/${image}.jpg`}
@@ -55,18 +71,6 @@ const WorkItems = ({ title, workItems }) => {
       </div>
     </div>
   );
-};
-
-WorkItems.propTypes = {
-  title: PropTypes.string.isRequired,
-  workItems: PropTypes.arrayOf(
-    PropTypes.shape({
-      linkText: PropTypes.string.isRequired,
-      image: PropTypes.string.isRequired,
-      url: PropTypes.string.isRequired,
-      repoUrl: PropTypes.string
-    })
-  ).isRequired
 };
 
 export default WorkItems;

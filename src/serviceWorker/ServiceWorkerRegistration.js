@@ -1,18 +1,21 @@
 import { Workbox } from 'workbox-window';
 
+export const SW_UPDATE_EVENT = 'sw-update-available';
+
 const registerServiceWorker = () => {
-  if (process.env.npm_lifecycle_event !== 'build' && process.env.npm_lifecycle_event !== 'serve'){
+  if (
+    process.env.npm_lifecycle_event !== 'build' &&
+    process.env.npm_lifecycle_event !== 'serve'
+  ) {
     return;
   }
 
-  if ('serviceWorker' in navigator){
+  if ('serviceWorker' in navigator) {
     const wb = new Workbox('sw.js');
 
     wb.addEventListener('installed', e => {
-      if (e.isUpdate){
-        if (confirm('New update available.  Click ok to refresh')){    //  pleace holder, replace with self-build popup or something like that
-          window.location.reload();
-        }
+      if (e.isUpdate) {
+        window.dispatchEvent(new CustomEvent(SW_UPDATE_EVENT));
       }
     });
 

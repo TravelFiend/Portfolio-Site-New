@@ -1,6 +1,19 @@
-import PropTypes from 'prop-types';
+interface CompositionProps {
+  pic1: {
+    image: string
+    alt: string
+  }
+  pic2: {
+    image: string
+    alt: string
+  }
+  pic3: {
+    image: string
+    alt: string
+  }
+}
 
-const Composition = ({ pic1, pic2, pic3 }) => {
+const Composition = ({ pic1, pic2, pic3 }: CompositionProps) => {
   return (
     <div className="composition">
       {[pic1, pic2, pic3].map(({ image, alt }, idx) => (
@@ -20,21 +33,6 @@ const Composition = ({ pic1, pic2, pic3 }) => {
       ))}
     </div>
   );
-};
-
-Composition.propTypes = {
-  pic1: PropTypes.shape({
-    image: PropTypes.string.isRequired,
-    alt: PropTypes.string.isRequired
-  }).isRequired,
-  pic2: PropTypes.shape({
-    image: PropTypes.string.isRequired,
-    alt: PropTypes.string.isRequired
-  }).isRequired,
-  pic3: PropTypes.shape({
-    image: PropTypes.string.isRequired,
-    alt: PropTypes.string.isRequired
-  }).isRequired
 };
 
 export default Composition;

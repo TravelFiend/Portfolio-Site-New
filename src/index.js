@@ -2,12 +2,18 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import registerServiceWorker from './serviceWorker/ServiceWorkerRegistration';
 
+const container = document.getElementById('root');
+const root =
+  (module.hot && module.hot.data && module.hot.data.root) ||
+  createRoot(container);
 
-const root = createRoot(document.getElementById('root'));
 root.render(<App />);
 
 registerServiceWorker();
 
-if (module.hot){
+if (module.hot) {
+  module.hot.dispose(data => {
+    data.root = root;
+  });
   module.hot.accept();
 }
