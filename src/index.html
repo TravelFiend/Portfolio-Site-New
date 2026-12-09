@@ -9,9 +9,20 @@
     content="Mike Grace's portfolio site showcasing web development projects and skills. You should probably hire him for your next project.">
   <link rel="manifest" href="manifest.json">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="preload" as="image" href="assets/milkyWay.webp" media="(min-width: 768px)" />
-  <link rel="preload" as="image" href="assets/milkyWay-small.webp" media="(max-width: 767px)" />
-  <link rel="preload" as="image" href="assets/rocks.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins&family=Raleway:wght@300;400&display=swap"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins&family=Raleway:wght@300;400&display=swap">
+  </noscript>
+  <link rel="preload" as="image" href="assets/milkyWay.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/milkyWay-small.webp" media="(max-width: 767px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/rocks.webp" fetchpriority="high" />
   <title>Mike Grace - Portfolio Site</title>
 </head>
 <body>
