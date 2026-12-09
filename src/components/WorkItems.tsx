@@ -51,18 +51,13 @@ const WorkItems = ({ title, workItems }: WorkItemsProps) => {
                 </div>
 
                 <a href={url} target="_blank" rel="noopener noreferrer">
-                  <picture key={linkText}>
-                    <source
-                      srcSet={`/assets/${image}.webp`}
-                      type="image/webp"
-                    />
-                    <source srcSet={`/assets/${image}.jpg`} type="image/jpeg" />
-                    <img
-                      src={`/assets/${image}.jpg`}
-                      alt={`Screenshot of ${linkText} site`}
-                      loading="lazy"
-                    />
-                  </picture>
+                  <img
+                    src={`/assets/${image}.webp`}
+                    alt={`Screenshot of ${linkText} site`}
+                    width={960}
+                    height={520}
+                    loading="lazy"
+                  />
                 </a>
               </div>
             </div>

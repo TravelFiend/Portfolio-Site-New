@@ -2,24 +2,36 @@ import { useState } from 'react';
 
 const HeroImageRow = () => {
   const [hoverClass, setHoverClass] = useState('');
-  const hoverImages = ['chefchauen', 'palawan', 'bike', 'sunset', 'angkor', 'cathedral'];
+  const hoverImages = [
+    { name: 'chefchauen', width: 407, height: 540 },
+    { name: 'palawan', width: 720, height: 428 },
+    { name: 'bike', width: 405, height: 540 },
+    { name: 'sunset', width: 720, height: 465 },
+    { name: 'angkor', width: 427, height: 540 },
+    { name: 'cathedral', width: 487, height: 540 }
+  ];
 
   return (
-    <div className='hero-bottom'>
+    <div className="hero-bottom">
       <div></div>
-      <ul className='hero-bottom__images'>
-        {[0, 1, 2, 3, 4, 5].map(idx => {
+      <ul className="hero-bottom__images">
+        {hoverImages.map(({ name, width, height }, idx) => {
           return (
-            <li key={idx}
-              className={hoverClass.slice(-1) === idx.toString() ? hoverClass : ''}
+            <li
+              key={name}
+              className={
+                hoverClass.slice(-1) === idx.toString() ? hoverClass : ''
+              }
               onMouseEnter={() => setHoverClass(`hovered${idx}`)}
               onMouseLeave={() => setHoverClass('')}
             >
-              <picture>
-                <source srcSet={`/assets/${hoverImages[idx]}.webp`} type="image/webp" />
-                <source srcSet={`/assets/${hoverImages[idx]}.jpg`} type="image/jpeg" />
-                <img src={`/assets/${hoverImages[idx]}.jpg`} alt={`Image of Mike: ${hoverImages[idx]}`} />
-              </picture>
+              <img
+                src={`/assets/${name}.webp`}
+                alt={`Image of Mike: ${name}`}
+                width={width}
+                height={height}
+                fetchPriority="low"
+              />
             </li>
           );
         })}
