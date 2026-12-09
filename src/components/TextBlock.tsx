@@ -1,6 +1,9 @@
-import PropTypes from 'prop-types';
+interface TextBlockProps {
+  header?: string
+  description?: string
+}
 
-const TextBlock = ({ header, description }) => {
+const TextBlock = ({ header, description }: TextBlockProps) => {
   return (
     <div className="text-block">
       <h2>{header}</h2>
@@ -10,11 +13,6 @@ const TextBlock = ({ header, description }) => {
       ) : null}
     </div>
   );
-};
-
-TextBlock.propTypes = {
-  header: PropTypes.string,
-  description: PropTypes.string
 };
 
 export default TextBlock;

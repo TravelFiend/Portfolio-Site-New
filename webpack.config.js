@@ -42,7 +42,7 @@ const config = {
   module: {
     rules: [
       {
-        test: /\.jsx?$/,
+        test: /\.[jt]sx?$/,
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
@@ -79,7 +79,7 @@ const config = {
     ]
   },
   resolve: {
-    extensions: ['.js', '.jsx', '...']
+    extensions: ['.js', '.jsx', '.ts', '.tsx', '...']
   }
 };
 

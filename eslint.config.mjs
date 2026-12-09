@@ -37,7 +37,7 @@ const config = [
     settings: {
       'import-x/resolver': {
         node: {
-          extensions: ['.js', '.jsx']
+          extensions: ['.ts', '.js', '.tsx', '.jsx']
         }
       }
     },

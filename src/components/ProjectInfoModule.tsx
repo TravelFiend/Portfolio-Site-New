@@ -1,6 +1,10 @@
-import PropTypes from 'prop-types';
+interface ProjectInfoModuleProps {
+  projectName: string
+  description: string
+  closeModule(...args: unknown[]): unknown
+}
 
-const ProjectInfoModule = ({ projectName, description, closeModule }) => {
+const ProjectInfoModule = ({ projectName, description, closeModule }: ProjectInfoModuleProps) => {
   return (
     <div className="project-info">
       <div className="project-info__close" onClick={closeModule} />
@@ -15,12 +19,6 @@ const ProjectInfoModule = ({ projectName, description, closeModule }) => {
       </div>
     </div>
   );
-};
-
-ProjectInfoModule.propTypes = {
-  projectName: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
-  closeModule: PropTypes.func.isRequired
 };
 
 export default ProjectInfoModule;
