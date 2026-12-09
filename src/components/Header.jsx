@@ -4,12 +4,11 @@ import { MGLogo } from '../svgs/icons';
 import MGColorResume from '../../public/assets/MGColorResume.pdf';
 import useDimensions from '../hooks/useDimensions';
 
-
 const Header = () => {
   const [isShown, setIsShown] = useState(false);
   const { isScrolled } = useScrollPosition(100);
   const { width } = useDimensions();
-  const burgerRef = useRef();
+  const burgerRef = useRef(null);
 
   useEffect(() => {
     document.addEventListener('mousedown', handleClick);
@@ -32,18 +31,33 @@ const Header = () => {
       <nav>
         <ul className={isShown && width < 640 ? 'mobile-nav-open' : ''}>
           <li>
-            <a className="whiteResume" href="#about">About</a>
+            <a className="whiteResume" href="#about">
+              About
+            </a>
           </li>
           <li>
-            <a className="whiteResume" href="#work">Work</a>
+            <a className="whiteResume" href="#work">
+              Work
+            </a>
           </li>
           <li>
-            <a className={isScrolled ? 'greenResume' : 'whiteResume'} href={MGColorResume} target='_blank' rel='noopener noreferrer'>Resume</a>
+            <a
+              className={isScrolled ? 'greenResume' : 'whiteResume'}
+              href={MGColorResume}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Resume
+            </a>
           </li>
         </ul>
       </nav>
 
-      <div className="burger" onClick={() => setIsShown(!isShown)} ref={burgerRef}>
+      <div
+        className="burger"
+        onClick={() => setIsShown(!isShown)}
+        ref={burgerRef}
+      >
         <div className="line1"></div>
         <div className="line2"></div>
         <div className="line3"></div>

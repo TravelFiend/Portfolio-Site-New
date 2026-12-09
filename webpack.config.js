@@ -12,7 +12,7 @@ const config = {
   context: __dirname,
   entry: './src/index.js',
   output: {
-    filename: 'bundle.[fullhash].js',
+    filename: isProduction ? 'bundle.[fullhash].js' : 'bundle.js',
     path: path.resolve(__dirname, 'dist'),
     clean: true
   },
@@ -31,9 +31,12 @@ const config = {
   devtool: isProduction ? false : 'inline-source-map',
   devServer: {
     port: 7890,
-    static: path.resolve(__dirname, 'dist'),
+    static: false,
     hot: true,
-    open: true
+    open: true,
+    headers: {
+      'Cache-Control': 'no-store'
+    }
   },
   mode: isProduction ? 'production' : 'development',
   module: {
