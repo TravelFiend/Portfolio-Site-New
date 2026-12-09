@@ -15,7 +15,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(
   ({ url }) => url.origin === 'https://fonts.googleapis.com',
   new StaleWhileRevalidate({
-    cacheName: 'google-fonts-stylesheets',
+    cacheName: 'google-fonts-stylesheets'
   })
 );
 
@@ -31,8 +31,8 @@ registerRoute(
       new ExpirationPlugin({
         maxAgeSeconds: 60 * 60 * 24 * 365,
         maxEntries: 30
-      }),
-    ],
+      })
+    ]
   })
 );
 
@@ -59,15 +59,15 @@ registerRoute(
     plugins: [
       new ExpirationPlugin({
         maxEntries: 60,
-        maxAgeSeconds: 30 * 24 * 60 * 60    // 30 Days
+        maxAgeSeconds: 30 * 24 * 60 * 60 // 30 Days
       })
-    ],
+    ]
   })
 );
 
 registerRoute(
-  ({ request }) => request.destination === 'script' ||
-                  request.destination === 'style',
+  ({ request }) =>
+    request.destination === 'script' || request.destination === 'style',
   new StaleWhileRevalidate({
     cacheName: 'static-resources'
   })

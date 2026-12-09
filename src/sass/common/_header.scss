@@ -1,3 +1,5 @@
+@use '../abstracts' as *;
+
 .header-opaque {
   background-color: $color-blackish;
   border-bottom: .1rem solid $color-primary-dark;

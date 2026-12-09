@@ -6,7 +6,7 @@ const getDimensions = () => {
 };
 
 const useDimensions = () => {
-  const [dimensions, setDimensions] = useState(getDimensions());
+  const [dimensions, setDimensions] = useState(() => getDimensions());
 
   useEffect(() => {
     const handleResize = () => {

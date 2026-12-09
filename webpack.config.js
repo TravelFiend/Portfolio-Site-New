@@ -5,8 +5,8 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const { InjectManifest } = require('workbox-webpack-plugin');
 
-
 const currentTask = process.env.npm_lifecycle_event;
+const isProduction = currentTask === 'build';
 
 const config = {
   context: __dirname,
@@ -19,16 +19,23 @@ const config = {
   plugins: [
     new HtmlWebpackPlugin({ template: './src/index.html' }),
     new DotEnv({ systemvars: true }),
-    new CopyPlugin({ patterns: [{ from: 'public' }] })
+    new CopyPlugin({
+      patterns: [
+        {
+          from: 'public',
+          noErrorOnMissing: true
+        }
+      ]
+    })
   ],
-  devtool: 'inline-source-map',
+  devtool: isProduction ? false : 'inline-source-map',
   devServer: {
     port: 7890,
     static: path.resolve(__dirname, 'dist'),
     hot: true,
     open: true
   },
-  mode: 'development',
+  mode: isProduction ? 'production' : 'development',
   module: {
     rules: [
       {
@@ -44,9 +51,18 @@ const config = {
       {
         test: /\.(sc|c)ss$/i,
         use: [
-          'style-loader',
+          isProduction ? MiniCssExtractPlugin.loader : 'style-loader',
           'css-loader',
-          'sass-loader'
+          {
+            loader: 'sass-loader',
+            options: {
+              sassOptions: {
+                quietDeps: true
+                // Add deprecation IDs here if needed, e.g.:
+                // silenceDeprecations: ['import', 'color-functions', 'global-builtin']
+              }
+            }
+          }
         ]
       },
       {
@@ -60,12 +76,11 @@ const config = {
     ]
   },
   resolve: {
-    extensions: ['', '.js', '.jsx']
+    extensions: ['.js', '.jsx', '...']
   }
 };
 
-if (currentTask === 'build'){
-  config.mode = 'production';
+if (isProduction) {
   config.plugins.push(
     new MiniCssExtractPlugin({ filename: 'main.[fullhash].css' }),
     new InjectManifest({
@@ -73,7 +88,6 @@ if (currentTask === 'build'){
       swDest: 'sw.js'
     })
   );
-  config.module.rules[1].use[0] = MiniCssExtractPlugin.loader;
 }
 
 module.exports = config;

@@ -43,21 +43,24 @@ const projectItems = [
     description: `HTML - CSS - Vanilla JavaScript - MongoDB - Mongoose - Express - Jest - Node.js
     A cover letter generator aimed towards software developers!  The user is asked to enter answers for a series of basic questions.  Those answers are then used to create over a million unique cover letters and return the version with the highest sentiment score.  This project was completed with a group of 4 developers in a single week.  I had a heavy hand in both the front-end and backend, helping build not only the basic structure of the app, but also with static/instance methods used to generate the cover letters as well as the regex needed to replace keys with user answers.`,
     repoUrl: 'https://github.com/covrLettr'
-  }, {
+  },
+  {
     linkText: 'KIT (Keep In Touch)',
     image: 'kit',
     url: 'https://friendlier-staging.netlify.app/about',
     description: `React - Redux - Express - Node.js - MongoDB - Mongoose - Passport
     KIT is a tool for setting and tracking communication goals. Users enter contacts and select how frequently they'd like to contact each person.  The app will then send push notification reminders based on user settings. Contacts will appear in different colors depending on how close they are to the contact deadline previously set by the user.  Incorporated DateFNs library for time oriented state management and Cron Job for regular updating.  This project was completed with a group of 4 developers in one week.  I dipped my toes into a little bit of everything for this project.`,
     repoUrl: 'https://github.com/band-m'
-  }, {
+  },
+  {
     linkText: 'Notable Notes',
     image: 'notableNotes',
     url: '',
     description: `HTML - CSS - Vanilla Javascript - Node.js - Express - MongoDB - Mongoose - JWT - BCryptJS
     This is a solo project note taking app in which the user's notes and notebooks are persisted between sessions.  Users are able to create multiple notebooks for different subjects, as well as individual notes inside of each subject's notebook.  Each note and notebook are modifiable using each of the CRUD routes.`,
     repoUrl: 'https://github.com/TravelFiend/full-stack-with-mongo'
-  }, {
+  },
+  {
     linkText: 'Offbeat',
     image: 'offbeat',
     url: 'https://travelfiend.github.io/offbeat/',
@@ -76,7 +79,6 @@ const Work = () => {
           header="Side Projects"
           description="Recently, I've been developing a music and art-focused website, leveraging Next.js, Sanity.io for CMS, and Tailwind CSS. Along the way, I’ve built and queried PostgreSQL tables with Drizzle ORM, using Zod and drizzle-zod for type-safe server-side validation. I’ve established a robust CI/CD pipeline with GitHub Actions, which automatically runs linting checks and tests on every push. Additionally, I’ve configured actions to seamlessly deploy to Vercel and Sanity’s staging or production environments, depending on whether it’s a pull request or a push to the main branch.</br></br>To streamline development, I’ve integrated Husky to enforce linting checks before commits, saving time for new developers unfamiliar with client-specific rules. I’ve also created flexible Sanity schemas paired with React components, easily adaptable for specific project needs.</br></br>This work resides in a private GitHub repository, with GitHub Actions enabling automated Vercel deployments despite the repo’s privacy. I’m happy to provide temporary read access to share this project with potential hiring managers or teammates—just reach out via email, text, or Instagram, and I’ll make it happen! Below, I’ve listed a few other projects I’ve worked on in the past."
         />
-
       </div>
       <WorkItems workItems={projectItems} title="Personal Projects" />
     </section>

@@ -8,9 +8,8 @@ import useDimensions from '../hooks/useDimensions';
 const Header = () => {
   const [isShown, setIsShown] = useState(false);
   const { isScrolled } = useScrollPosition(100);
-  const [it, setIt] = useState(false);
   const { width } = useDimensions();
-  const burger = useRef();
+  const burgerRef = useRef();
 
   useEffect(() => {
     document.addEventListener('mousedown', handleClick);
@@ -19,12 +18,8 @@ const Header = () => {
     };
   }, []);
 
-  useEffect(() => {
-    return isScrolled ? setIt(true) : setIt(false);
-  }, [isScrolled]);
-
   const handleClick = ({ target }) => {
-    if (burger.current.contains(target)) {
+    if (burgerRef.current.contains(target)) {
       return;
     }
     return setIsShown(false);
@@ -43,12 +38,12 @@ const Header = () => {
             <a className="whiteResume" href="#work">Work</a>
           </li>
           <li>
-            <a className={it ? 'greenResume' : 'whiteResume'} href={MGColorResume} target='_blank' rel='noopener noreferrer'>Resume</a>
+            <a className={isScrolled ? 'greenResume' : 'whiteResume'} href={MGColorResume} target='_blank' rel='noopener noreferrer'>Resume</a>
           </li>
         </ul>
       </nav>
 
-      <div className="burger" onClick={() => setIsShown(!isShown)} ref={burger}>
+      <div className="burger" onClick={() => setIsShown(!isShown)} ref={burgerRef}>
         <div className="line1"></div>
         <div className="line2"></div>
         <div className="line3"></div>
